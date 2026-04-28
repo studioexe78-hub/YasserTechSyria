@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Yasser-Tech | المستقبل الرقمي</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --main-blue: #0077ff;
+            --cyan-glow: #00f2ff;
+            --dark-bg: #050a15;
+            --sidebar-bg: rgba(5, 10, 21, 0.98);
+            --text-white: #ffffff;
+            --glass: rgba(255, 255, 255, 0.05);
+        }
+
+        * { font-family: 'Cairo', sans-serif; box-sizing: border-box; }
+
+        body {
+            margin: 0;
+            background-color: var(--dark-bg);
+            color: var(--text-white);
+            overflow: hidden;
+        }
+
+        .bg-animate {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            z-index: -1;
+            background: linear-gradient(125deg, #050a15, #0a1f44, #050a15, #004e92);
+            background-size: 400% 400%;
+            animation: gradientBG 15s ease infinite;
+        }
+
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .header-top {
+            position: fixed;
+            top: 0; width: 100%;
+            display: flex; justify-content: space-between; align-items: center;
+            padding: 15px 25px; z-index: 1001;
+            background: rgba(5, 10, 21, 0.8);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(0, 242, 255, 0.1);
+        }
+
+        .brand-name {
+            font-weight: 700; font-size: 1.3rem; color: var(--cyan-glow);
+            text-shadow: 0 0 10px var(--main-blue);
+        }
+
+        .menu-btn {
+            cursor: pointer; border: 1px solid var(--cyan-glow); 
+            padding: 5px 15px; border-radius: 8px; color: var(--cyan-glow);
+        }
+
+        .sidebar {
+            position: fixed; top: 0; right: -300px;
+            width: 280px; height: 100%;
+            background: var(--sidebar-bg); backdrop-filter: blur(20px);
+            border-left: 2px solid var(--cyan-glow); transition: 0.4s;
+            z-index: 1002; padding-top: 80px;
+        }
+        .sidebar.active { right: 0; }
+        .sidebar a {
+            display: block; color: white; text-decoration: none;
+            padding: 15px 30px; border-bottom: 1px solid rgba(255,255,255,0.05);
+        }
+
+        section {
+            display: none; height: 100vh; width: 100%;
+            padding: 100px 20px 40px 20px; 
+            overflow-y: auto;
+            position: absolute; top: 0; left: 0;
+            flex-direction: column; align-items: center;
+            text-align: center; animation: fadeIn 0.5s ease;
+        }
+        section.active { display: flex; }
+
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+        .card-glass {
+            background: var(--glass); backdrop-filter: blur(15px);
+            border: 1px solid rgba(0, 242, 255, 0.1);
+            padding: 30px; border-radius: 20px; width: 100%; max-width: 800px;
+            margin-bottom: 20px; line-height: 1.8; text-align: justify;
+        }
+
+        .pricing-container {
+            display: flex; flex-direction: column; align-items: center;
+            gap: 25px; width: 100%; padding-bottom: 50px;
+        }
+        .price-card {
+            background: rgba(255,255,255,0.03); padding: 30px; border-radius: 20px;
+            width: 100%; max-width: 350px; border: 1px solid rgba(0, 119, 255, 0.2);
+            position: relative; transition: 0.3s; text-align: center;
+        }
+        .price-card:hover { transform: scale(1.02); border-color: var(--cyan-glow); }
+        .featured { border: 2px solid var(--cyan-glow); box-shadow: 0 0 20px rgba(0, 119, 255, 0.3); }
+
+        .price-tag { font-size: 2rem; color: var(--cyan-glow); font-weight: bold; margin: 10px 0; }
+        .old-price { color: #ff4b2b; text-decoration: line-through; opacity: 0.7; font-size: 1.1rem; }
+
+        .btn-whatsapp {
+            display: inline-block; width: 100%; padding: 12px; margin-top: 15px;
+            border-radius: 50px; background: var(--cyan-glow); color: var(--dark-bg);
+            text-decoration: none; font-weight: bold; transition: 0.3s; text-align: center;
+        }
+        .btn-whatsapp:hover { box-shadow: 0 0 20px var(--cyan-glow); }
+
+        .badge {
+            background: var(--main-blue); padding: 5px 15px; border-radius: 10px;
+            font-size: 0.8rem; position: absolute; top: -15px; left: 50%; transform: translateX(-50%);
+        }
+
+        .logo-img { width: 120px; border-radius: 50%; filter: drop-shadow(0 0 15px var(--main-blue)); margin-bottom: 15px; }
+        
+        h1, h2 { text-align: center; width: 100%; color: var(--cyan-glow); }
+    </style>
+</head>
+<body>
+
+    <div class="bg-animate"></div>
+
+    <div class="header-top">
+        <div class="brand-name">Yasser-Tech-Syria</div>
+        <div class="menu-btn" onclick="toggleMenu()">☰ القائمة</div>
+    </div>
+
+    <div class="sidebar" id="sidebar">
+        <a href="#" onclick="showSection('home')">الرئيسية</a>
+        <a href="#" onclick="showSection('pricing')">الأسعار والعروض</a>
+        <a href="#" onclick="showSection('projects')">مشاريعنا</a>
+        <a href="#" onclick="showSection('contact')">تواصل معنا</a>
+        <a href="#" onclick="showSection('policy')">سياسة الخصوصية</a>
+    </div>
+
+    <section id="home" class="active">
+        <img src="https://i.ibb.co/pvx2FWLd/logo.png" alt="Logo" class="logo-img">
+        <div class="card-glass">
+            <h1>ثورة الحلول الرقمية مع Yasser-Tech</h1>
+            <p>في عصر التحول الرقمي المتسارع، لم يعد امتلاك موقع إلكتروني مجرد خيار تكميلي، بل هو العمود الفقري لأي عمل تجاري يسعى للبقاء والمنافسة. نحن في Yasser-Tech نؤمن بأن كل سطر برمج نكتبه هو لبنة في بناء إمبراطوريتك الرقمية. نحن لا نقدم مجرد كود، بل نقدم تجربة مستخدم متكاملة تجمع بين السرعة الفائقة، الأمان المطلق، والتصميم الجذاب الذي يخطف الأنظار.</p>
+            <p>تخيل أن يكون لديك موظف يعمل 24 ساعة في اليوم، 7 أيام في الأسبوع، دون توقف أو كلل، يستقبل زبائنك من كل أنحاء العالم ويعرض عليهم خدماتك بأفضل صورة ممكنة؛ هذا هو بالضبط ما يفعله الموقع الإلكتروني أو التطبيق الاحترافي. سواء كنت تبحث عن متجر إلكتروني يسهل عمليات البيع والشراء، أو صفحة هبوط تزيد من نسبة مبيعاتك، أو حتى تطبيق أندرويد يربطك بزبائنك عبر الإشعارات اللحظية، فإن فريقنا جاهز لتحويل هذه الأحلام إلى واقع ملموس بدقة واحترافية لا تضاهى.</p>
+            <p>انضم إلينا اليوم وابدأ رحلتك نحو التميز الرقمي، فالمستقبل ينتمي لأولئك الذين يجرؤون على الابتكار والتواجد حيث يتواجد العالم.. في الفضاء الرقمي.</p>
+        </div>
+    </section>
+
+    <section id="pricing">
+        <h2>خطط الأسعار والعروض الحصرية</h2>
+        <div class="pricing-container">
+            <div class="price-card">
+                <h3>المتجر المتكامل</h3>
+                <p>نظام تجارة إلكترونية متطور يشمل لوحة تحكم إدارية كاملة تتيح لك إضافة وحذف وتعديل المنتجات بضغطة زر، مع تصميم متجاوب تماماً.</p>
+                <div class="price-tag">ابتداءً من $9.99</div>
+                <a href="https://wa.me/963997160904?text=مرحباً ياسر، أريد الاستفسار عن خدمة (المتجر المتكامل)" class="btn-whatsapp">اطلب الآن عبر واتساب</a>
+            </div>
+
+            <div class="price-card featured">
+                <div class="badge">الأكثر طلباً</div>
+                <h3>تطبيق أندرويد</h3>
+                <p>حول موقعك الحالي إلى تطبيق أندرويد متكامل مع لوحة تحكم خاصة لإرسال إشعارات فورية لزبائنك لزيادة التفاعل والمبيعات.</p>
+                <div class="old-price">$49.99</div>
+                <div class="price-tag">$29.99</div>
+                <a href="https://wa.me/963997160904?text=مرحباً ياسر، أريد الحصول على عرض خدمة (تحويل الموقع إلى تطبيق أندرويد)" class="btn-whatsapp" style="background: #ffffff; color: #000;">احصل على العرض الآن</a>
+            </div>
+
+            <div class="price-card">
+                <h3>واجهة ويب للشركات</h3>
+                <p>إنشاء صفحة تعريفية (Landing Page) احترافية تعكس هوية شركتك أو متجرك وتساعدك في بناء ثقة قوية مع عملائك المستهدفين.</p>
+                <div class="price-tag">ابتداءً من $19.99</div>
+                <a href="https://wa.me/963997160904?text=مرحباً ياسر، أريد الاستفسار عن خدمة (إنشاء واجهة ويب)" class="btn-whatsapp">اطلب الآن عبر واتساب</a>
+            </div>
+        </div>
+    </section>
+
+    <section id="projects">
+        <div class="card-glass">
+            <h2>مشاريعنا وقصص النجاح</h2>
+            <p>نحن في Yasser-Tech نقوم حالياً ببناء محفظة أعمال (Portfolio) تضم نخبة من المشاريع المبتكرة التي ستشكل علامة فارقة في السوق الرقمي. رؤيتنا تعتمد على الجودة قبل الكم، لذا نحن نبحث عن شركاء نجاح طموحين ليكونوا الواجهة الأولى لخدماتنا.</p>
+            <p>إذا كنت تملك فكرة فريدة أو ترغب في تطوير عملك القائم، فنحن ندعوك لتكون "شريك النجاح الأول" معنا. ستحصل على اهتمام مضاعف، دعم فني مستمر، وأسعار تشجيعية لأننا نعتبر نجاح مشروعك هو أكبر إعلان لمهاراتنا وقدراتنا البرمجية.</p>
+            <a href="#" onclick="showSection('contact')" class="btn-whatsapp">تواصل لبدء التنفيذ فوراً</a>
+        </div>
+    </section>
+
+    <section id="contact">
+        <div class="card-glass" style="text-align: center;">
+            <h2>قنوات التواصل المباشر</h2>
+            <p>يسعدنا دائماً الرد على استفساراتكم ومناقشة أفكاركم البرمجية. تواصل معنا عبر القنوات الرسمية التالية لضمان الحصول على أفضل خدمة:</p>
+            <div style="font-size: 1.2rem; margin: 25px 0;">
+                <p>📱 واتساب: <a href="https://wa.me/963997160904" style="color: #25d366; text-shadow: 0 0 5px #25d366; text-decoration: none; font-weight: bold;">+963 997 160 904</a></p>
+                <p>📧 البريد الإلكتروني: <a href="mailto:yasserramadanhoms@gmail.com" style="color: var(--cyan-glow); text-decoration: none;">yasserramadanhoms@gmail.com</a></p>
+            </div>
+            <p>فريق الدعم الفني متاح للرد على رسائلكم على مدار الساعة لتقديم الاستشارات التقنية المجانية.</p>
+        </div>
+    </section>
+
+    <section id="policy">
+        <div class="card-glass">
+            <h2>سياسة الخصوصية وشروط الاستخدام</h2>
+            <p>نحن في Yasser-Tech نولي أهمية قصوى لخصوصية بيانات عملائنا وأمان مشاريعهم. يرجى قراءة البنود التالية بعناية لضمان فهم طبيعة العلاقة التقنية بيننا:</p>
+            <p><strong>أولاً: ملكية البيانات:</strong> عند انتهاء العمل وتسليم المشروع بشكل نهائي، تنتقل كافة صلاحيات الإدارة والتحكم للعميل بشكل كامل. العميل هو المالك الوحيد والمسؤول القانوني عن محتوى الموقع، بيانات المستخدمين، وأي نشاط يجري عبر المنصة الرقمية.</p>
+            <p><strong>ثانياً: حماية المعلومات:</strong> نحن نلتزم بعدم الاحتفاظ بأي نسخ من قواعد البيانات الحساسة أو كلمات المرور الخاصة بالعملاء بعد انتهاء فترة التسليم والتأكد من عمل النظام. دورنا ينتهي برمجياً بمجرد استلام العميل للمشروع وتأكيده على سلامة الوظائف المطلوبة.</p>
+            <p><strong>ثالثاً: الدعم الفني والصيانة:</strong> نحن نقدم خدمات الصيانة الدورية والتحديثات البرمجية بناءً على طلب العميل ووفقاً للاتفاق المبرم. تدخلنا التقني في المستقبل يقتصر فقط على الجوانب الفنية المتفق عليها ولا يمنحنا أي حق في الاطلاع على خصوصيات بيانات الزبائن التي يجمعها العميل عبر موقعه.</p>
+            <p><strong>رابعاً: التعديلات:</strong> نحتفظ بالحق في تحديث هذه السياسة بما يتماشى مع التطورات التقنية والقانونية لضمان أفضل حماية ممكنة لجميع الأطراف.</p>
+        </div>
+    </section>
+
+    <script>
+        function toggleMenu() {
+            document.getElementById('sidebar').classList.toggle('active');
+        }
+
+        function showSection(id) {
+            const sections = document.querySelectorAll('section');
+            sections.forEach(s => s.classList.remove('active'));
+            document.getElementById(id).classList.add('active');
+            document.getElementById('sidebar').classList.remove('active');
+            document.getElementById(id).scrollTop = 0;
+        }
+    </script>
+</body>
+</html>
